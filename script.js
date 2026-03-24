@@ -8,50 +8,54 @@ const themeToggle = document.getElementById('theme-toggle');
 const initializeTheme = () => {
     const savedTheme = localStorage.getItem('theme') || 'light';
     document.body.classList.toggle('dark-mode', savedTheme === 'dark');
-    updateToggleIcon();
-};
-
-// Update toggle icon based on current theme
-const updateToggleIcon = () => {
-    const isDarkMode = document.body.classList.contains('dark-mode');
-    themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
 };
 
 // Theme toggle listener
 themeToggle.addEventListener('click', () => {
     const isDarkMode = document.body.classList.toggle('dark-mode');
     localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-    updateToggleIcon();
 });
 
 const refreshEmptyMessage = () => {
-    emptyMsg.style.display = list.children.length === 0 ? 'block' : 'none';
+    emptyMsg.style.display = list.children.length === 0 ? 'flex' : 'none';
 };
 
 const createTodoItem = (text) => {
     const li = document.createElement('li');
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'todo-checkbox';
+
     const span = document.createElement('span');
     span.textContent = text;
+
     const deleteBtn = document.createElement('button');
-    deleteBtn.textContent = 'Delete';
+    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
     deleteBtn.className = 'delete';
+    deleteBtn.setAttribute('aria-label', 'Delete task');
 
-    deleteBtn.addEventListener('click', () => {
-        list.removeChild(li);
-        refreshEmptyMessage();
+    checkbox.addEventListener('change', () => {
+        li.classList.toggle('completed', checkbox.checked);
     });
 
-    span.addEventListener('click', () => {
-        li.classList.toggle('completed');
+    deleteBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        li.style.animation = 'slideInLeft 0.3s ease-out reverse';
+        setTimeout(() => {
+            list.removeChild(li);
+            refreshEmptyMessage();
+        }, 300);
     });
 
-    li.append(span, deleteBtn);
+    li.append(checkbox, span, deleteBtn);
     return li;
 };
 
 const addTodo = () => {
     const task = input.value.trim();
     if (!task) return;
+
     const item = createTodoItem(task);
     list.appendChild(item);
     input.value = '';
@@ -64,7 +68,6 @@ input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') addTodo();
 });
 
+// Initialize
 refreshEmptyMessage();
-
-// Initialize theme on page load
 initializeTheme();

@@ -4,21 +4,41 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple Todo App</title>
+    <title>Modern Todo App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
     <div class="todo-app">
-        <h1>Todo List</h1>
-        <div class="todo-control">
-            <input id="todo-input" type="text" placeholder="Add a todo..." />
-            <button id="add-btn">Add</button>
+        <div class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-tasks"></i> My Tasks</h1>
+                <p class="subtitle">Stay organized and productive</p>
+            </div>
         </div>
+
+        <div class="todo-control">
+            <div class="input-wrapper">
+                <i class="fas fa-plus"></i>
+                <input id="todo-input" type="text" placeholder="Add a new task..." />
+            </div>
+            <button id="add-btn" class="add-btn">
+                <i class="fas fa-plus-circle"></i>
+            </button>
+        </div>
+
         <ul id="todo-list" class="todo-list"></ul>
-        <p id="empty-msg" class="empty">No todos yet. Add one above.</p>
+        <div id="empty-msg" class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>No tasks yet. Add one to get started!</p>
+        </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 
