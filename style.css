@@ -1,18 +1,51 @@
+:root {
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #fff;
+    --text-primary: #000;
+    --text-secondary: #607d8b;
+    --border-color: #eceff1;
+    --input-border: #cfd8dc;
+    --button-primary: #1976d2;
+    --button-primary-hover: #1565c0;
+    --button-delete: #e53935;
+    --button-delete-hover: #d32f2f;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --completed-color: #789;
+}
+
+body.dark-mode {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --border-color: #404040;
+    --input-border: #505050;
+    --button-primary: #2196f3;
+    --button-primary-hover: #1976d2;
+    --button-delete: #f44336;
+    --button-delete-hover: #d32f2f;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --completed-color: #909090;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f0f4f8;
+    background: var(--bg-primary);
+    color: var(--text-primary);
     margin: 0;
     padding: 2rem;
     display: flex;
     justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .todo-app {
     width: min(500px, 100%);
-    background: #fff;
+    background: var(--bg-secondary);
     border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 24px var(--shadow);
     padding: 1.5rem;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 h1 {
@@ -31,23 +64,27 @@ h1 {
 .todo-control input {
     flex: 1;
     padding: 0.65rem;
-    border: 1px solid #cfd8dc;
+    border: 1px solid var(--input-border);
     border-radius: 4px;
     font-size: 1rem;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .todo-control button {
     padding: 0.65rem 1rem;
     border: none;
     border-radius: 4px;
-    background: #1976d2;
+    background: var(--button-primary);
     color: #fff;
     cursor: pointer;
     font-weight: 600;
+    transition: background-color 0.3s ease;
 }
 
 .todo-control button:hover {
-    background: #1565c0;
+    background: var(--button-primary-hover);
 }
 
 ul.todo-list {
@@ -60,8 +97,9 @@ ul.todo-list li {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #eceff1;
+    border-bottom: 1px solid var(--border-color);
     padding: 0.65rem 0.5rem;
+    transition: border-color 0.3s ease;
 }
 
 ul.todo-list li:last-child {
@@ -75,24 +113,53 @@ ul.todo-list span {
 
 ul.todo-list li.completed span {
     text-decoration: line-through;
-    color: #789;
+    color: var(--completed-color);
 }
 
 ul.todo-list button.delete {
     border: none;
-    background: #e53935;
+    background: var(--button-delete);
     color: #fff;
     border-radius: 4px;
     padding: 0.35rem 0.65rem;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 ul.todo-list button.delete:hover {
-    background: #d32f2f;
+    background: var(--button-delete-hover);
 }
 
 .empty {
-    color: #607d8b;
+    color: var(--text-secondary);
     text-align: center;
     margin: 1rem 0;
+    transition: color 0.3s ease;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--input-border);
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    z-index: 100;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+body.dark-mode .theme-toggle::after {
+    content: '☀️';
+    position: absolute;
 }
